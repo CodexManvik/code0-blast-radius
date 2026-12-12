@@ -53,7 +53,7 @@ Five ways I used Code0 to understand an unfamiliar repo (Online Boutique) and de
 
 ## Beyond exploration: building with Code0
 
-For the SDE assignment I used Code0 as the main implementation agent across seven planned phases of a MERN app ([CodexManvik/frigga_sde](https://github.com/CodexManvik/frigga_sde); its README covers those activities separately). That build produced findings 05–09: commands with no working directory, off-by-one task commits, an unpinned major-version upgrade that broke the UI while the build passed, and a dev server left running. Those directly shaped Proposal C.
+For the SDE assignment I used Code0 as the main implementation agent across seven planned phases of a MERN app ([CodexManvik/servicemap](https://github.com/CodexManvik/servicemap); its README covers those activities separately). That build produced findings 05–09: commands with no working directory, off-by-one task commits, an unpinned major-version upgrade that broke the UI while the build passed, and a dev server left running. Those directly shaped Proposal C.
 
 ## What I'd tell the Code0 team in one paragraph
 

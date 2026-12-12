@@ -3,7 +3,7 @@
 Product Management Intern assignment for Frigga Cloud Labs, by Manvik Talwar.
 
 **Exploration repository:** [GoogleCloudPlatform/microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) (Online Boutique), at commit `cd7185d`
-**Second context:** [CodexManvik/frigga_sde](https://github.com/CodexManvik/frigga_sde), a MERN app built with Code0 across seven planned phases
+**Second context:** [CodexManvik/servicemap](https://github.com/CodexManvik/servicemap), a MERN app built with Code0 across seven planned phases
 
 ## Deliverables
 

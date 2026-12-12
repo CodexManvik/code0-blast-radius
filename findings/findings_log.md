@@ -79,7 +79,7 @@ Each entry: what happened, the evidence, why it matters, and a suggested fix.
 
 **Suggested fix.** Commit at task completion with only the paths that task touched (`git add -- <paths>`), and snapshot the paths before the next task starts. Show the per-task file list in the Tasks panel so the user can check it.
 
-**Evidence.** `git show --stat 30df163 73763bb a82ad07 feb9258` in CodexManvik/frigga_sde; screenshot of the CodeZero summary table.
+**Evidence.** `git show --stat 30df163 73763bb a82ad07 feb9258` in CodexManvik/servicemap (then named frigga_sde); screenshot of the CodeZero summary table.
 
 ## 08: Phase 7 client written against the wrong major version of its main library (2026-12-11)
 

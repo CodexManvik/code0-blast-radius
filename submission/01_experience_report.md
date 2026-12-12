@@ -4,7 +4,7 @@
 **Setup:** VS Code 1.149, Windows 11, Claude Code 2.1.332, Claude Sonnet 5.5 at medium effort
 **Dates:** 10–11 December 2026
 **Exploration repo:** [GoogleCloudPlatform/microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) (Online Boutique) at `cd7185d`
-**Build repo (second context):** [CodexManvik/frigga_sde](https://github.com/CodexManvik/frigga_sde), a MERN app built with Code0 over seven planned phases
+**Build repo (second context):** [CodexManvik/servicemap](https://github.com/CodexManvik/servicemap), a MERN app built with Code0 over seven planned phases
 
 ## Why this repo
 
