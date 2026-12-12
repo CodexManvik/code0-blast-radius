@@ -71,7 +71,7 @@ Each entry: what happened, the evidence, why it matters, and a suggested fix.
 
 ## 07: Auto task-commits are off by one and sweep in unrelated files (Phase 4, 2026-12-11)
 
-**What happened.** In Phase 4, CodeZero made a commit each time a task was marked complete: four commits for five tasks. Each commit holds the files of the *next* task, not the one in its title. For example, "Dependency service" (a2a5182) holds the service-layer changes, and "Controllers and routes" (54d3ab3) holds `dependencies.test.js`. Two files written by another tool in the same working tree (`PRODUCT.md` and `.impeccable/surfaces/client-src-app-jsx.md`) were swept into these commits because the commit stages everything, not just the task's files.
+**What happened.** In Phase 4, CodeZero made a commit each time a task was marked complete: four commits for five tasks. Each commit holds the files of the *next* task, not the one in its title. For example, "Dependency service" (73763bb) holds the service-layer changes, and "Controllers and routes" (feb9258) holds `dependencies.test.js`. Two files written by another tool in the same working tree (`PRODUCT.md` and `.impeccable/surfaces/client-src-app-jsx.md`) were swept into these commits because the commit stages everything, not just the task's files.
 
 **Why it matters.** Commit history is how reviewers audit agent work. A commit whose title does not match its contents is worse than one big commit, because it misleads. Sweeping in unrelated files means a user working in parallel with the agent (the normal case) gets their half-finished edits committed under the agent's name.
 
@@ -79,7 +79,7 @@ Each entry: what happened, the evidence, why it matters, and a suggested fix.
 
 **Suggested fix.** Commit at task completion with only the paths that task touched (`git add -- <paths>`), and snapshot the paths before the next task starts. Show the per-task file list in the Tasks panel so the user can check it.
 
-**Evidence.** `git show --stat 041d801 a2a5182 f824f61 54d3ab3` in CodexManvik/frigga_sde; screenshot of the CodeZero summary table.
+**Evidence.** `git show --stat 30df163 73763bb a82ad07 feb9258` in CodexManvik/frigga_sde; screenshot of the CodeZero summary table.
 
 ## 08: Phase 7 client written against the wrong major version of its main library (2026-12-11)
 

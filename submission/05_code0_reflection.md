@@ -40,7 +40,7 @@ Five ways I used Code0 to understand an unfamiliar repo (Online Boutique) and de
 - **Goal:** a visual map of service dependencies to orient a newcomer.
 - **What Code0 did:** Graph indexed the clone in about 1 s, with no fork needed, and showed 29 nodes. Its status line says "no service-to-service edges found, so repositories appear as separate clusters". The only Online Boutique edges were each service to its own `genproto` folder. "Verify inferred edges" showed nothing visible after about 10 s.
 - **What I verified:** 16 real edges: 14 gRPC (frontend 7, checkout 6, recommendation 1, from the client constructors) and 2 HTTP. The status line suggests Graph treats a repository as one service, so a monorepo collapses into one cluster.
-- **Takeaway:** the structural view doesn't yet show what the product's pitch promises. This measured gap (0 of 16) anchors Proposal B and the PRD's first success metric.
+- **Takeaway:** the structural view doesn't yet show what the product's pitch promises. This measured gap (0 of 16 in a monorepo) anchors Proposal B and the PRD's first success metric.
 
 ### 5. Planning a fix behind the gate
 

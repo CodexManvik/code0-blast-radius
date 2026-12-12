@@ -20,7 +20,7 @@ Code0's pitch is *understanding* a codebase, including how a request moves acros
 | Plan gate | **Strong.** Exact scope, honest about what its tests can't prove, an undo path | P6 |
 | Indexing | **Fast.** 277 files and 2,074 symbols in about 1 s, with no fork needed | CodeZero log |
 | Functions (feature traces) | **Misses the edges that matter.** The checkout trace shows 0 of the 6 services checkout calls | Finding 11 |
-| Graph | **"No service-to-service edges found"** in a monorepo with 16 (14 gRPC + 2 HTTP) | Finding 12 |
+| Graph | **"No service-to-service edges found"**: Graph maps repositories, so a monorepo with 16 service edges (14 gRPC + 2 HTTP) shows none | Finding 12 |
 | Onboarding and setup | **Four first-run dead ends**, plus one environment failure with a misleading diagnosis | Findings 01–04, 10 |
 | Execution hygiene (build) | Commands with no working directory, off-by-one commits, stray processes | Findings 05–09 |
 
@@ -77,7 +77,7 @@ One slip: the plan says the change affects "2N + 1 calls per order", but its own
 - The Graph's own status line says "*no service-to-service edges found, so repositories appear as separate clusters*". Graph appears to model each repository as one service.
 - Online Boutique is a monorepo with 11 deployable services, so the whole system collapses into one cluster. The only edges drawn were each service folder to its own `genproto` folder.
 - The real system has **16 service-to-service edges: 14 gRPC** (frontend → 7 services, checkout → 6, recommendation → catalog) **and 2 HTTP** (frontend → shoppingassistant, loadgenerator → frontend). All are explicit in client constructors (`pb.NewCurrencyServiceClient`), the shared proto, and the `*_SERVICE_ADDR` wiring in `kubernetes-manifests/`. **None is drawn.**
-- "Verify inferred edges" showed nothing visible after about 10 s. I didn't confirm whether it runs in the background.
+- "Verify inferred edges" showed nothing visible after about 10 s. I didn't wait longer or confirm whether it runs in the background, so it may add edges I didn't see.
 - Monorepos are common precisely where these questions matter most. My MERN app shows the same gap: the React client's `fetch('/api/…')` calls to the Express server aren't drawn either.
 
 **Finding 13: Tasks don't work as a shared log.**
@@ -110,4 +110,4 @@ In the P6 plan above, the agent wrote `go -C src/checkoutservice …`, which avo
 
 These four points drive the opportunities (Section 2), the three proposals (Section 3) and the PRD (Section 4).
 
-To test the first point, I had a prototype of the missing piece built, [callmap](https://github.com/CodexManvik/callmap). It reads the same repo and finds all 16 service-to-service edges, each with the file and line that prove it. That shows the gap is a product decision, not a technical limit.
+To test the first point, I had a prototype of the missing piece built, [callmap](https://github.com/CodexManvik/callmap). It reads the same repo and finds all 16 service-to-service edges, each with the file and line that prove it (on the repo it was tuned on; its first run on an unseen repo found 1 of 7). That shows the gap is a product decision, not a technical limit.

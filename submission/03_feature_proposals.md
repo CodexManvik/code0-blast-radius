@@ -51,7 +51,7 @@ Install → Code0 opens → Preflight shows 4 checks (3 green, 1 amber: "Claude 
 *(Summary. The full PRD is in Section 4.)*
 
 ### Problem statement
-Code0's agent can explain exactly how services depend on each other. In my exploration it named all 9 of checkout's downstream calls, in order, with 38 correct citations. But Graph found **0 of 16** service edges, and the checkout trace in Functions showed **0 of 6** downstream services. So nothing the agent works out is kept, the structural views can't answer "what does this touch?", and the plan approval card shows *what will run* but never *what else is affected*.
+Code0's agent can explain exactly how services depend on each other. In my exploration it named all 9 of checkout's downstream calls, in order, with 38 correct citations. But Graph, which maps each repository as one service, showed **0 of 16** service edges in this monorepo, and the checkout trace in Functions showed **0 of 6** downstream services. So nothing the agent works out is kept, the structural views can't answer "what does this touch?", and the plan approval card shows *what will run* but never *what else is affected*.
 
 ### Target users
 - **Reviewers and tech leads** approving agent plans and PRs.
@@ -75,7 +75,7 @@ A reviewer opens a plan's approval card → it reads "Affects 2 services: checko
 ### Technical considerations and dependencies
 - Static resolution per language: Go, Java, Python, Node and C# all have standard gRPC codegen patterns.
 - Precision risk on dynamic dispatch, which is why every edge has evidence and inferred edges are labelled.
-- **Feasibility is demonstrated, not assumed:** a prototype, [callmap](https://github.com/CodexManvik/callmap), finds all 16 Online Boutique edges with file:line evidence and no extra application edge. See the PRD, Section 11.
+- **Feasibility is demonstrated, not assumed:** a prototype, [callmap](https://github.com/CodexManvik/callmap), finds all 16 Online Boutique edges with file:line evidence and no extra application edge (on the repo it was tuned on; its first run on an unseen repo found 1 of 7). See the PRD, Section 11.
 - PR comments need a GitHub/GitLab app: a new permission surface.
 - **Dependencies:** the existing index service and its per-language parsers; the plan-gate data model (declared files and commands); deployable-unit detection for monorepos; a GitHub app for PR comments; design partners among Frigga's DevOps customers.
 
